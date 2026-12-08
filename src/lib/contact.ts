@@ -13,3 +13,8 @@ export function whatsappUrl(lang: Lang, text?: string) {
   const base = `https://wa.me/${PHONES[lang].raw}`
   return text ? `${base}?text=${encodeURIComponent(text)}` : base
 }
+
+/** Teléfono del botón «Llamar». */
+export const CALL_PHONE = PHONES.es
+
+export const telUrl = (phone: { raw: string } = CALL_PHONE) => `tel:+${phone.raw}`

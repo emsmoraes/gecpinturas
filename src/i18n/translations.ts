@@ -23,6 +23,7 @@ const es = {
     quoteShort: 'Presupuesto gratis',
     whatsapp: 'Habla con nosotros por WhatsApp',
     whatsappShort: 'WhatsApp',
+    call: 'Llamar',
   },
   hero: {
     eyebrow: 'Pintura profesional · Costa Blanca',
@@ -80,6 +81,8 @@ const es = {
       },
     } satisfies Record<ServiceKey, { title: string; text: string }>,
     ask: 'Pedir presupuesto',
+    // {price} se sustituye por el valor de src/lib/pricing.ts
+    priceFrom: 'Pintura de viviendas desde {price} €/m²',
   },
   why: {
     eyebrow: 'Por qué elegir G&C',
@@ -134,6 +137,32 @@ const es = {
     mapLabel: 'Mapa de la zona de servicio de G&C Pinturas en el sur de la provincia de Alicante',
     ask: '¿Tu localidad no aparece? Pregúntanos.',
   },
+  reviews: {
+    eyebrow: 'Opiniones',
+    title: 'Lo que dicen nuestros clientes',
+    rating: '5 de 5 estrellas',
+    // Reseñas reales de clientes. Las que tengan `quote` vacío no se muestran; sin ninguna, la sección se oculta.
+    items: [
+      {
+        quote:
+          'Contratamos GC Pinturas para pintar nuestro piso y quedamos muy contentos. Fueron puntuales, trabajaron con mucho cuidado y dejaron todo limpio. El resultado quedó incluso mejor de lo que esperábamos.',
+        name: '',
+        town: '',
+      },
+      {
+        quote:
+          'Muy buena experiencia. Desde el primer momento nos atendieron muy bien, nos dieron un presupuesto claro y cumplieron con todo lo acordado. Se nota que hacen su trabajo con profesionalidad.',
+        name: '',
+        town: '',
+      },
+      {
+        quote:
+          'Los contratamos para pintar varias habitaciones de casa y todo salió perfecto. Buen trato, trabajo rápido y buenos acabados. Sin duda volveríamos a contar con ellos.',
+        name: '',
+        town: '',
+      },
+    ],
+  },
   faq: {
     eyebrow: 'Preguntas frecuentes',
     title: 'Lo que suelen preguntarnos',
@@ -162,6 +191,7 @@ const es = {
   },
   contact: {
     eyebrow: 'Contacto',
+    fast: 'Pide tu presupuesto en 24 h',
     title: '¿Hablamos de tu proyecto?',
     text: 'Solicita tu presupuesto gratuito y sin compromiso. Cuéntanos qué necesitas y te ayudaremos a dar el siguiente paso.',
     form: {
@@ -215,6 +245,7 @@ const en: Dictionary = {
     quoteShort: 'Free quote',
     whatsapp: 'Chat with us on WhatsApp',
     whatsappShort: 'WhatsApp',
+    call: 'Call us',
   },
   hero: {
     eyebrow: 'Professional painting · Costa Blanca',
@@ -272,6 +303,7 @@ const en: Dictionary = {
       },
     },
     ask: 'Ask for a quote',
+    priceFrom: 'Home painting from €{price}/m²',
   },
   why: {
     eyebrow: 'Why choose G&C',
@@ -326,6 +358,13 @@ const en: Dictionary = {
     mapLabel: 'Map of the G&C Pinturas service area in southern Alicante province',
     ask: "Don't see your town? Just ask.",
   },
+  reviews: {
+    eyebrow: 'Reviews',
+    title: 'What our clients say',
+    rating: '5 out of 5 stars',
+    // Reseñas originales en español, sin traducir
+    items: es.reviews.items,
+  },
   faq: {
     eyebrow: 'FAQ',
     title: 'Questions we often get',
@@ -354,6 +393,7 @@ const en: Dictionary = {
   },
   contact: {
     eyebrow: 'Contact',
+    fast: 'Get your quote within 24 h',
     title: "Let's talk about your project",
     text: 'Ask for your free, no-obligation quote. Tell us what you need and we will help you take the next step.',
     form: {

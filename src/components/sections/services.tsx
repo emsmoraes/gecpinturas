@@ -2,6 +2,7 @@ import { ArrowUpRight, KeyRound, Layers, PaintRoller, TreePalm, type LucideIcon 
 import { SectionHeading } from '@/components/section-heading'
 import { useLanguage } from '@/i18n/language'
 import type { ServiceKey } from '@/i18n/translations'
+import { formatPrice, PRICE_FROM } from '@/lib/pricing'
 import { media } from '@/lib/utils'
 
 export const SERVICES: { key: ServiceKey; icon: LucideIcon; image: string }[] = [
@@ -19,6 +20,13 @@ export function Services() {
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading eyebrow={t.services.eyebrow} title={t.services.title} text={t.services.text} />
+          <p
+            data-reveal
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-ink/5 lg:self-auto"
+          >
+            <PaintRoller className="size-4 text-brand-deep" />
+            {formatPrice(t.services.priceFrom, PRICE_FROM.homes)}
+          </p>
         </div>
 
         <ul className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-16 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">

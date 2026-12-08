@@ -4,6 +4,7 @@ import App from './App.tsx'
 import { LanguageProvider } from './i18n/language'
 import { dictionaries, type Lang } from './i18n/translations'
 import { EMAIL, INSTAGRAM, PHONES } from './lib/contact'
+import { PRICE_FROM } from './lib/pricing'
 import { absoluteUrl, LANGS, langPath, SITE_URL } from './lib/site'
 
 const OG_LOCALE: Record<Lang, string> = { es: 'es_ES', en: 'en_GB' }
@@ -43,10 +44,21 @@ function structuredData(lang: Lang) {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: t.services.title,
-          itemListElement: Object.values(t.services.items).map(item => ({
-            '@type': 'Offer',
-            itemOffered: { '@type': 'Service', name: item.title, description: item.text },
-          })),
+          itemListElement: Object.entries(t.services.items).map(([key, item]) => {
+            const price = PRICE_FROM[key as keyof typeof PRICE_FROM]
+            return {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: item.title, description: item.text },
+              ...(price && {
+                priceSpecification: {
+                  '@type': 'UnitPriceSpecification',
+                  minPrice: price.amount,
+                  priceCurrency: price.currency,
+                  unitText: price.unit,
+                },
+              }),
+            }
+          }),
         },
       },
       {

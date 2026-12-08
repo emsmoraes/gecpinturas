@@ -1,7 +1,7 @@
 import type { Lang } from '@/i18n/translations'
 
 /** Dominio público del sitio, sin barra final. Se usa en canonical, hreflang, Open Graph, JSON-LD y sitemap. */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://gcpinturas.es').replace(/\/$/, '')
+export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://www.gcpinturas.com').replace(/\/$/, '')
 
 export const LANGS: Lang[] = ['es', 'en']
 

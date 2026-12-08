@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { cn } from 'cn'
-import { ArrowUpRight, Mail, Send } from 'lucide-react'
+import { ArrowUpRight, Clock, Mail, Send } from 'lucide-react'
 import { InstagramIcon, WhatsAppIcon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -61,6 +61,10 @@ export function Contact() {
                   {t.contact.title}
                 </h2>
                 <p className="mt-5 text-lg leading-relaxed text-white/65">{t.contact.text}</p>
+                <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand/15 px-4 py-2 text-sm font-semibold text-brand ring-1 ring-brand/30">
+                  <Clock className="size-4" />
+                  {t.contact.fast}
+                </p>
               </div>
 
               <ul data-reveal className="mt-10 space-y-3">

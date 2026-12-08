@@ -6,6 +6,7 @@ import { Footer } from '@/components/sections/footer'
 import { Header } from '@/components/sections/header'
 import { Hero } from '@/components/sections/hero'
 import { Process } from '@/components/sections/process'
+import { Reviews } from '@/components/sections/reviews'
 import { ServiceArea } from '@/components/sections/service-area'
 import { Services } from '@/components/sections/services'
 import { Story } from '@/components/sections/story'
@@ -25,6 +26,7 @@ export default function App() {
         <WhyUs />
         <Story />
         <Process />
+        <Reviews />
         <ServiceArea />
         <Faq />
         <Contact />

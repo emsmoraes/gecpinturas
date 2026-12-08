@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Phone } from 'lucide-react'
 import { BrushStroke, WhatsAppIcon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/i18n/language'
-import { whatsappUrl } from '@/lib/contact'
+import { telUrl, whatsappUrl } from '@/lib/contact'
 import { media } from '@/lib/utils'
 
 export function Hero() {
@@ -66,7 +66,7 @@ export function Hero() {
 
           <div
             style={{ '--reveal-delay': '240ms' } as React.CSSProperties}
-            className="animate-reveal mt-9 flex flex-col gap-3 sm:flex-row"
+            className="animate-reveal mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
           >
             <Button variant="brand" size="xl" className="h-14 px-7 text-base" nativeButton={false} render={<a href="#contacto" />}>
               {t.cta.quote}
@@ -81,6 +81,16 @@ export function Hero() {
             >
               <WhatsAppIcon className="text-[#1faa53]" />
               {t.cta.whatsapp}
+            </Button>
+            <Button
+              variant="outline"
+              size="xl"
+              className="h-14 border-ink/15 bg-white/60 px-7 text-base backdrop-blur hover:bg-white"
+              nativeButton={false}
+              render={<a href={telUrl()} />}
+            >
+              <Phone className="text-brand-deep" />
+              {t.cta.call}
             </Button>
           </div>
 
