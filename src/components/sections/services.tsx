@@ -1,4 +1,4 @@
-import { ArrowUpRight, KeyRound, Layers, PaintRoller, TreePalm, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, CircleSlash, KeyRound, Layers, PaintRoller, TreePalm, type LucideIcon } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { useLanguage } from '@/i18n/language'
 import type { ServiceKey } from '@/i18n/translations'
@@ -64,6 +64,19 @@ export function Services() {
             </li>
           ))}
         </ul>
+
+        <p data-reveal className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+            <CircleSlash className="size-4 text-ink/50" />
+            {t.services.notDoneTitle}:
+          </span>
+          {t.services.notDone.map((item, i) => (
+            <span key={item}>
+              {item}
+              {i < t.services.notDone.length - 1 && <span aria-hidden="true" className="ml-3 text-ink/20">·</span>}
+            </span>
+          ))}
+        </p>
       </div>
     </section>
   )

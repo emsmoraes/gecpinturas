@@ -58,6 +58,24 @@ const es = {
     play: 'Reproducir vídeo',
     pause: 'Pausar vídeo',
   },
+  express: {
+    eyebrow: 'G&C Express 24',
+    title: 'Tu piso pintado en blanco en hasta 24 h',
+    text: '¿Vas a poner tu piso en venta o alquiler? Lo dejamos listo en un día, según el tamaño y el estado de las paredes.',
+    badge: 'Hasta',
+    includesTitle: 'Qué incluye',
+    includes: [
+      'Pintura interior en blanco',
+      'Paredes y techos, según presupuesto',
+      'Protección de suelos',
+      'Materiales incluidos',
+      'Limpieza básica de la zona de trabajo',
+      'Entrega en el plazo acordado',
+    ],
+    note: 'El plazo depende del tamaño y del estado de las paredes; te lo confirmamos en el presupuesto.',
+    cta: 'Pedir G&C Express por WhatsApp',
+    whatsappText: 'Hola G&C Pinturas, me interesa G&C Express 24 h para mi piso.',
+  },
   services: {
     eyebrow: 'Servicios',
     title: 'Pintura para cada tipo de propiedad',
@@ -83,6 +101,8 @@ const es = {
     ask: 'Pedir presupuesto',
     // {price} se sustituye por el valor de src/lib/pricing.ts
     priceFrom: 'Pintura de viviendas desde {price} €/m²',
+    notDoneTitle: 'No realizamos',
+    notDone: ['Quitar gotelé', 'Pintura de cocinas y baños', 'Pintura de radiadores y rejas'],
   },
   why: {
     eyebrow: 'Por qué elegir G&C',
@@ -168,6 +188,14 @@ const es = {
     title: 'Lo que suelen preguntarnos',
     items: [
       {
+        q: '¿De verdad podéis pintar un piso en 24 horas?',
+        a: 'Sí, con G&C Express 24 pintamos tu piso en blanco en hasta 24 horas. El plazo depende del tamaño y del estado de las paredes, y te lo confirmamos en el presupuesto antes de empezar.',
+      },
+      {
+        q: '¿Hay trabajos que no hacéis?',
+        a: 'Sí. No quitamos gotelé ni pintamos cocinas, baños, radiadores o rejas. Para todo lo demás, cuéntanos tu proyecto.',
+      },
+      {
         q: '¿El presupuesto tiene algún coste?',
         a: 'No. El presupuesto es gratuito y sin compromiso. Puedes enviarnos fotos por WhatsApp para una primera valoración.',
       },
@@ -219,6 +247,8 @@ const es = {
     line: 'Pintura profesional · Elche · Santa Pola · Gran Alacant · Vega Baja',
     rights: 'Todos los derechos reservados.',
     backToTop: 'Volver arriba',
+    legal: { notice: 'Aviso legal', privacy: 'Política de privacidad', cookies: 'Política de cookies' },
+    back: 'Volver a la web',
   },
 }
 
@@ -280,6 +310,24 @@ const en: Dictionary = {
     play: 'Play video',
     pause: 'Pause video',
   },
+  express: {
+    eyebrow: 'G&C Express 24',
+    title: 'Your flat painted white in up to 24 h',
+    text: 'Putting your flat up for sale or rent? We get it ready in a day, depending on its size and the condition of the walls.',
+    badge: 'Up to',
+    includesTitle: "What's included",
+    includes: [
+      'Interior painting in white',
+      'Walls and ceilings, as quoted',
+      'Floor protection',
+      'Materials included',
+      'Basic clean-up of the work area',
+      'Delivered on the agreed date',
+    ],
+    note: 'Timing depends on the size and condition of the walls; we confirm it in your quote.',
+    cta: 'Ask for G&C Express on WhatsApp',
+    whatsappText: "Hi G&C Pinturas, I'm interested in G&C Express 24 h for my flat.",
+  },
   services: {
     eyebrow: 'Services',
     title: 'Painting for every kind of property',
@@ -304,6 +352,8 @@ const en: Dictionary = {
     },
     ask: 'Ask for a quote',
     priceFrom: 'Home painting from €{price}/m²',
+    notDoneTitle: "We don't do",
+    notDone: ['Gotelé (textured wall) removal', 'Kitchens and bathrooms', 'Radiators and railings'],
   },
   why: {
     eyebrow: 'Why choose G&C',
@@ -370,6 +420,14 @@ const en: Dictionary = {
     title: 'Questions we often get',
     items: [
       {
+        q: 'Can you really paint a flat in 24 hours?',
+        a: 'Yes. With G&C Express 24 we paint your flat white in up to 24 hours. Timing depends on the size and condition of the walls, and we confirm it in your quote before we start.',
+      },
+      {
+        q: 'Is there any work you don\'t do?',
+        a: "Yes. We don't remove gotelé (textured walls) or paint kitchens, bathrooms, radiators or railings. For anything else, tell us about your project.",
+      },
+      {
         q: 'Is there a charge for the quote?',
         a: 'No. Quotes are free and with no obligation. You can send us photos on WhatsApp for a first estimate.',
       },
@@ -421,6 +479,8 @@ const en: Dictionary = {
     line: 'Professional painting · Elche · Santa Pola · Gran Alacant · Vega Baja',
     rights: 'All rights reserved.',
     backToTop: 'Back to top',
+    legal: { notice: 'Legal notice', privacy: 'Privacy policy', cookies: 'Cookie policy' },
+    back: 'Back to the website',
   },
 }
 

@@ -1,9 +1,11 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App.tsx'
+import { LegalPage } from './components/legal-page'
 import { LanguageProvider } from './i18n/language'
 import { dictionaries, type Lang } from './i18n/translations'
 import { EMAIL, INSTAGRAM, PHONES } from './lib/contact'
+import { LEGAL_OWNER, LEGAL_PAGES, LEGAL_SLUGS, legalPath, type LegalSlug } from './lib/legal'
 import { PRICE_FROM } from './lib/pricing'
 import { absoluteUrl, LANGS, langPath, SITE_URL } from './lib/site'
 
@@ -126,4 +128,26 @@ export function render(lang: Lang) {
   return { html, head: head(lang) }
 }
 
-export { LANGS, langPath, absoluteUrl }
+export function renderLegal(slug: LegalSlug) {
+  const page = LEGAL_PAGES[slug]
+  const html = renderToString(
+    <StrictMode>
+      <LanguageProvider initialLang="es" syncMeta={false}>
+        <LegalPage slug={slug} />
+      </LanguageProvider>
+    </StrictMode>,
+  )
+  const head = [
+    `<title>${escapeHtml(page.title)} · G&amp;C Pinturas</title>`,
+    `<meta name="description" content="${escapeHtml(page.description)}" />`,
+    `<link rel="canonical" href="${absoluteUrl(legalPath(slug))}" />`,
+  ].join('\n    ')
+  return { html, head }
+}
+
+/** Campos del titular que siguen sin rellenar (valores entre corchetes). */
+export const missingLegalFields = Object.entries(LEGAL_OWNER)
+  .filter(([, value]) => value.startsWith('['))
+  .map(([key]) => key)
+
+export { LANGS, langPath, absoluteUrl, LEGAL_SLUGS, legalPath }

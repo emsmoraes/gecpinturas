@@ -8,7 +8,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const serverDir = path.join(root, 'dist-ssr')
 
-const { render, LANGS, langPath, absoluteUrl } = await import(path.join(serverDir, 'entry-server.js'))
+const { render, renderLegal, LANGS, langPath, absoluteUrl, LEGAL_SLUGS, legalPath, missingLegalFields } = await import(
+  path.join(serverDir, 'entry-server.js')
+)
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 
 // Precarga de las fuentes latinas (las demás variantes se cargan solo si hacen falta por unicode-range)
@@ -18,18 +20,23 @@ const fontPreloads = assets
   .map(file => `<link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin />`)
   .join('\n    ')
 
-for (const lang of LANGS) {
-  const { html, head } = render(lang)
+async function writePage(route, lang, { html, head }) {
   const page = template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
     .replace(/<!--app-head-->[\s\S]*<!--\/app-head-->/, `${head}\n    ${fontPreloads}`)
     .replace('<!--app-html-->', html)
 
-  const outDir = path.join(dist, langPath(lang))
+  const outDir = path.join(dist, route)
   await mkdir(outDir, { recursive: true })
   await writeFile(path.join(outDir, 'index.html'), page)
   console.log(`prerendered ${path.relative(root, path.join(outDir, 'index.html'))}`)
 }
+
+for (const lang of LANGS) await writePage(langPath(lang), lang, render(lang))
+for (const slug of LEGAL_SLUGS) await writePage(legalPath(slug), 'es', renderLegal(slug))
+
+if (missingLegalFields.length)
+  console.warn(`\n⚠ Páginas legales: faltan los datos del titular (${missingLegalFields.join(', ')}) en src/lib/legal.ts\n`)
 
 const lastmod = new Date().toISOString().slice(0, 10)
 const alternates = [

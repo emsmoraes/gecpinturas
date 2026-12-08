@@ -1,6 +1,7 @@
 import { WhatsAppFab } from '@/components/whatsapp-fab'
 import { BeforeAfter } from '@/components/sections/before-after'
 import { Contact } from '@/components/sections/contact'
+import { Express } from '@/components/sections/express'
 import { Faq } from '@/components/sections/faq'
 import { Footer } from '@/components/sections/footer'
 import { Header } from '@/components/sections/header'
@@ -21,6 +22,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Express />
         <BeforeAfter />
         <Services />
         <WhyUs />

@@ -3,9 +3,13 @@ import { InstagramIcon } from '@/components/icons'
 import { Logo } from '@/components/logo'
 import { useLanguage } from '@/i18n/language'
 import { EMAIL, INSTAGRAM, PHONES, whatsappUrl } from '@/lib/contact'
+import { legalPath } from '@/lib/legal'
+import { langPath } from '@/lib/site'
 
 export function Footer() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
+  // Rutas absolutas a la portada para que el menú funcione también desde las páginas legales
+  const home = langPath(lang)
   const year = new Date().getFullYear()
 
   return (
@@ -19,11 +23,11 @@ export function Footer() {
         <nav aria-label={t.nav.menu}>
           <ul className="space-y-2.5 text-sm">
             {[
-              ['#antes-despues', t.nav.work],
-              ['#servicios', t.nav.services],
-              ['#nosotros', t.nav.about],
-              ['#zona', t.nav.area],
-              ['#contacto', t.nav.contact],
+              [`${home}#antes-despues`, t.nav.work],
+              [`${home}#servicios`, t.nav.services],
+              [`${home}#nosotros`, t.nav.about],
+              [`${home}#zona`, t.nav.area],
+              [`${home}#contacto`, t.nav.contact],
             ].map(([href, label]) => (
               <li key={href}>
                 <a href={href} className="text-ink/70 transition-colors hover:text-ink">
@@ -58,11 +62,24 @@ export function Footer() {
         </ul>
       </div>
       <div className="border-t border-border">
-        <div className="container-page flex items-center justify-between gap-4 py-6 text-xs text-muted-foreground">
+        <div className="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 text-xs text-muted-foreground">
           {/* El año del HTML prerenderizado puede quedar atrás del cliente en Año Nuevo */}
           <p suppressHydrationWarning>
             © {year} G&amp;C Pinturas. {t.footer.rights}
           </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 sm:mr-auto">
+            {([
+              ['aviso-legal', t.footer.legal.notice],
+              ['politica-privacidad', t.footer.legal.privacy],
+              ['politica-cookies', t.footer.legal.cookies],
+            ] as const).map(([slug, label]) => (
+              <li key={slug}>
+                <a href={legalPath(slug)} className="hover:text-ink hover:underline underline-offset-4">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <a href="#inicio" className="inline-flex items-center gap-1.5 font-medium hover:text-ink">
             {t.footer.backToTop}
             <ArrowUp className="size-3.5" />

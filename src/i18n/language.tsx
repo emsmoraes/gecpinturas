@@ -12,15 +12,25 @@ const LanguageContext = createContext<LanguageContextValue | null>(null)
  * El idioma lo decide la URL (`/` español, `/en/` inglés) para que el HTML prerenderizado,
  * los buscadores y la app coincidan. La preferencia guardada solo redirige desde `/` (ver index.html).
  */
-export function LanguageProvider({ initialLang, children }: { initialLang: Lang; children: ReactNode }) {
+export function LanguageProvider({
+  initialLang,
+  syncMeta = true,
+  children,
+}: {
+  initialLang: Lang
+  /** false en páginas con título propio (legales), para no sobrescribirlo */
+  syncMeta?: boolean
+  children: ReactNode
+}) {
   const [lang, setLangState] = useState<Lang>(initialLang)
   const t = dictionaries[lang]
 
   useEffect(() => {
+    if (!syncMeta) return
     document.documentElement.lang = lang
     document.title = t.meta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
-  }, [lang, t])
+  }, [lang, t, syncMeta])
 
   const setLang = (next: Lang) => {
     setLangState(next)
