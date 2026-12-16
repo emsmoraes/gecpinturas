@@ -18,7 +18,7 @@ export function Express() {
           <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 -z-10 size-[30rem] rounded-full bg-white/25 blur-3xl" />
 
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <p className="eyebrow text-ink">
                 <span className="h-px w-6 bg-current" />
                 {e.eyebrow}
@@ -35,7 +35,7 @@ export function Express() {
               <Button
                 variant="ink"
                 size="xl"
-                className="mt-8 h-14 px-7 text-base"
+                className="mt-8 h-auto min-h-14 py-3 text-center whitespace-normal px-7 text-base"
                 nativeButton={false}
                 render={<a href={whatsappUrl(lang, e.whatsappText)} target="_blank" rel="noopener noreferrer" />}
               >
@@ -44,7 +44,7 @@ export function Express() {
               </Button>
             </div>
 
-            <div className="rounded-[1.75rem] bg-white p-6 shadow-[0_30px_60px_-30px] shadow-ink/40 sm:p-8 lg:col-span-5">
+            <div className="min-w-0 rounded-[1.75rem] bg-white p-6 shadow-[0_30px_60px_-30px] shadow-ink/40 sm:p-8 lg:col-span-5">
               <h3 className="text-lg font-semibold tracking-tight">{e.includesTitle}</h3>
               <ul className="mt-5 space-y-3.5">
                 {e.includes.map(item => (

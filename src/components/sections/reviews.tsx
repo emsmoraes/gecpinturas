@@ -41,7 +41,7 @@ export function Reviews() {
         </ul>
 
         <div data-reveal className="mt-12 flex justify-center">
-          <Button variant="brand" size="xl" className="h-14 px-7 text-base" nativeButton={false} render={<a href="#contacto" />}>
+          <Button variant="brand" size="xl" className="h-auto min-h-14 py-3 text-center whitespace-normal px-7 text-base" nativeButton={false} render={<a href="#contacto" />}>
             {t.contact.fast}
             <ArrowRight data-icon="inline-end" />
           </Button>

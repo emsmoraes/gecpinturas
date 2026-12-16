@@ -34,7 +34,7 @@ export function Hero() {
       </div>
 
       <div className="container-page grid items-center gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pt-16 lg:pb-24">
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <p className="animate-reveal eyebrow">
             <span className="relative flex size-2">
               <span className="animate-ping-soft absolute inset-0 rounded-full bg-brand" />
@@ -68,14 +68,14 @@ export function Hero() {
             style={{ '--reveal-delay': '240ms' } as React.CSSProperties}
             className="animate-reveal mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
           >
-            <Button variant="brand" size="xl" className="h-14 px-7 text-base" nativeButton={false} render={<a href="#contacto" />}>
+            <Button variant="brand" size="xl" className="h-auto min-h-14 py-3 text-center whitespace-normal px-7 text-base" nativeButton={false} render={<a href="#contacto" />}>
               {t.cta.quote}
               <ArrowRight data-icon="inline-end" />
             </Button>
             <Button
               variant="outline"
               size="xl"
-              className="h-14 border-ink/15 bg-white/60 px-7 text-base backdrop-blur hover:bg-white"
+              className="h-auto min-h-14 py-3 text-center whitespace-normal border-ink/15 bg-white/60 px-7 text-base backdrop-blur hover:bg-white"
               nativeButton={false}
               render={<a href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" />}
             >
@@ -85,7 +85,7 @@ export function Hero() {
             <Button
               variant="outline"
               size="xl"
-              className="h-14 border-ink/15 bg-white/60 px-7 text-base backdrop-blur hover:bg-white"
+              className="h-auto min-h-14 py-3 text-center whitespace-normal border-ink/15 bg-white/60 px-7 text-base backdrop-blur hover:bg-white"
               nativeButton={false}
               render={<a href={telUrl()} />}
             >

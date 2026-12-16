@@ -41,7 +41,7 @@ export function Contact() {
   const channels = [
     { href: whatsappUrl('es'), label: t.contact.channels.whatsappEs, value: PHONES.es.display, flag: '🇪🇸', icon: WhatsAppIcon, external: true },
     { href: whatsappUrl('en'), label: t.contact.channels.whatsappEn, value: PHONES.en.display, flag: '🇬🇧', icon: WhatsAppIcon, external: true },
-    { href: `mailto:${EMAIL}`, label: t.contact.channels.email, value: EMAIL, flag: null, icon: Mail, external: false },
+    { href: `mailto:${EMAIL}`, label: t.contact.channels.email, value: <>{EMAIL.split('@')[0]}@<wbr />{EMAIL.split('@')[1]}</>, flag: null, icon: Mail, external: false },
     { href: INSTAGRAM.url, label: t.contact.channels.instagram, value: INSTAGRAM.handle, flag: null, icon: InstagramIcon, external: true },
   ]
 
@@ -51,7 +51,7 @@ export function Contact() {
         <div className="relative overflow-hidden rounded-[2.25rem] bg-ink px-5 py-12 text-white sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32 size-[34rem] rounded-full bg-brand/20 blur-3xl" />
           <div className="relative grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <div data-reveal>
                 <p className="eyebrow text-brand">
                   <span className="h-px w-6 bg-current" />
@@ -83,7 +83,7 @@ export function Contact() {
                           {channel.flag && <span className="mr-1">{channel.flag}</span>}
                           {channel.label}
                         </span>
-                        <span className="block truncate font-semibold tracking-tight">{channel.value}</span>
+                        <span className="block font-semibold tracking-tight [overflow-wrap:anywhere]">{channel.value}</span>
                       </span>
                       <ArrowUpRight className="size-5 shrink-0 text-white/40 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />
                     </a>
@@ -96,7 +96,7 @@ export function Contact() {
               data-reveal
               noValidate
               onSubmit={onSubmit}
-              className="rounded-[1.75rem] bg-white p-5 text-ink shadow-2xl sm:p-8 lg:col-span-7"
+              className="min-w-0 rounded-[1.75rem] bg-white p-5 text-ink shadow-2xl sm:p-8 lg:col-span-7"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
