@@ -2,7 +2,7 @@ import type { Lang } from '@/i18n/translations'
 
 export const EMAIL = 'gcpinturas.es@gmail.com'
 
-export const INSTAGRAM = { handle: '@gc.pinturas1dia', url: 'https://www.instagram.com/gc.pinturas1dia/' }
+export const INSTAGRAM = { handle: '@gc.pinturas.es', url: 'https://www.instagram.com/gc.pinturas.es/' }
 
 export const PHONES = {
   es: { raw: '34624273052', display: '+34 624 27 30 52' },
